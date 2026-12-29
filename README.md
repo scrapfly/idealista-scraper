@@ -9,7 +9,7 @@
 
 Use `scrape_provinces` to explore regions. For a search you already configured, pass its URL to `scrape_search`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-idealista) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/idealista-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-idealista) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/idealista-scraper.md)
 
 ## Choose a function
 
@@ -34,6 +34,111 @@ poetry run python run.py scrape_provinces '{"urls": ["URLS"]}'
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_provinces`
+
+Search URLs for the selected provinces.
+
+```json
+{"type": "array", "items": {"type": "string"}}
+```
+
+<details>
+<summary><code>crawl_search</code> · url, title, location, currency</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "url": {"type": "string"},
+      "title": {"type": "string"},
+      "location": {"type": ["string", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "price": {"type": ["integer", "null"]},
+      "description": {"type": ["string", "null"]},
+      "updated": {"type": ["string", "null"]},
+      "features": {
+        "type": ["object", "null"],
+        "properties": {
+          "Basic features": {"type": ["array", "null"], "items": {"type": ["string", "null"]}},
+          "Amenities": {"type": ["array", "null"], "items": {"type": ["string", "null"]}},
+          "Energy performance certificate": {"type": ["array", "null"], "items": {"type": ["string", "null"]}}
+        }
+      },
+      "images": {"type": ["object", "null"]},
+      "plans": {"type": ["array", "null"], "items": {"type": ["string", "null"]}}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_properties</code> · url, title, location, currency</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "url": {"type": "string"},
+      "title": {"type": "string"},
+      "location": {"type": ["string", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "price": {"type": ["integer", "null"]},
+      "description": {"type": ["string", "null"]},
+      "updated": {"type": ["string", "null"]},
+      "features": {
+        "type": ["object", "null"],
+        "properties": {
+          "Basic features": {"type": ["array", "null"], "items": {"type": ["string", "null"]}},
+          "Amenities": {"type": ["array", "null"], "items": {"type": ["string", "null"]}},
+          "Energy performance certificate": {"type": ["array", "null"], "items": {"type": ["string", "null"]}}
+        }
+      },
+      "images": {"type": ["object", "null"]},
+      "plans": {"type": ["array", "null"], "items": {"type": ["string", "null"]}}
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><code>scrape_search</code> · title, link, picture, price</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "title": {"type": ["string", "null"]},
+      "link": {"type": "string"},
+      "picture": {"type": ["string", "null"]},
+      "price": {"type": ["integer", "null"]},
+      "currency": {"type": ["string", "null"]},
+      "parking_included": {"type": "boolean"},
+      "details": {"type": "array", "items": {"type": "string"}},
+      "description": {"type": "string"},
+      "tags": {"type": "array", "items": {"type": "string"}},
+      "listing_company": {"type": ["string", "null"]},
+      "listing_company_url": {"type": ["string", "null"]}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
